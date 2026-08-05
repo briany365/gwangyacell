@@ -56,8 +56,10 @@
   .nav.on-hero:not(.solid) .links a{color:rgba(255,255,255,.86)}
   .nav .links a:not(.cta)::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1.5px;background:var(--water);transition:width .3s}
   .nav .links a:not(.cta):hover::after{width:100%}
-  .nav .cta{padding:9px 20px;border-radius:100px;background:var(--water);color:#fff!important;font-weight:700;box-shadow:0 6px 18px rgba(79,163,154,.32);transition:transform .2s,box-shadow .2s}
-  .nav .cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(79,163,154,.42)}
+  .nav .links a.cta{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 26px;border-radius:100px;line-height:1;white-space:nowrap;font-size:14.5px;letter-spacing:.01em;color:#fff!important;font-weight:700;background:linear-gradient(135deg,var(--water-l) 0%,var(--water) 55%,var(--water-d) 100%);border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 20px rgba(79,163,154,.38),inset 0 1px 0 rgba(255,255,255,.32);transition:transform .22s,box-shadow .22s,filter .22s}
+  .nav .links a.cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(79,163,154,.5),inset 0 1px 0 rgba(255,255,255,.4);filter:brightness(1.05)}
+  .nav .links a.cta svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.4;transition:transform .22s}
+  .nav .links a.cta:hover svg{transform:translateX(3px)}
   .navtog{display:none;background:none;border:0;cursor:pointer;width:40px;height:40px}
   .navtog span{display:block;width:24px;height:2px;background:var(--night);margin:5px auto;transition:.3s}
   .nav.on-hero:not(.solid) .navtog span{background:#fff}
@@ -210,7 +212,7 @@
       <a href="#word">말씀</a>
       <a href="#gather">모임</a>
       <a href="#visit">오시는 길</a>
-      <a class="cta" href="#join">함께하기</a>
+      <a class="cta" href="#join">함께하기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </nav>
     <button class="navtog" id="navtog" aria-label="메뉴"><span></span><span></span><span></span></button>
   </div>
