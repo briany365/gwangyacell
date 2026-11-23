@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>광야지회 송년의 밤</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/*
+VOICE: 따뜻하고 정중한 초대, 여백이 많고 조용한 밤
+IDEA: 광야의 밤하늘 아래 접어 건네는 초청 카드
+PICTURE: 별과 초승달, 겹겹의 모래 언덕, 언덕 위 작은 십자가
+COLOUR and TYPE: 밤 남색 바탕, 모래빛 글씨, 금색 한 가지 강조 / Noto Serif KR 제목, Noto Sans KR 본문
+LAYOUT: 한 줄 세로 흐름, 첫 화면은 표지, 아래로 초대의 글, 다섯 장면, 일정, 오시는 길, 참석과 문의
+*/
+:root{color-scheme:dark;--night:#0f1a2e;--night2:#16233b;--night3:#1f2f4d;--sand:#f3ead8;--sand2:#e6dece;--muted:#b9b3a6;--gold:#d9b26a;--line:rgba(217,178,106,.28)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--sand);font:16px/1.7 'Noto Sans KR',sans-serif;overflow-x:clip;word-break:keep-all}
+.wrap{max-width:480px;margin:0 auto}
+.serif{font-family:'Noto Serif KR',serif}
+
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:72px 24px 0;overflow:hidden}
+.hero svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;display:flex;flex-direction:column;align-items:center}
+.eyebrow{margin:0;font-size:14px;color:var(--muted)}
+.chapter{margin:6px 0 0;font-size:17px;color:var(--gold);font-weight:700;letter-spacing:.2em}
+.kind{margin:22px 0 0;font-size:15px;color:var(--sand2)}
+h1{margin:22px 0 0;font-family:'Noto Serif KR',serif;font-weight:700;font-size:clamp(40px,12vw,52px);line-height:1.18;letter-spacing:-.01em;text-wrap:balance}
+.sub{margin:16px 0 0;font-family:'Noto Serif KR',serif;font-size:17px;color:var(--gold)}
+.when{margin:34px 0 0;font-size:16px;line-height:1.8;color:var(--sand)}
+.when b{font-weight:700}
+.down{margin:28px 0 0;color:var(--muted);font-size:13px;text-decoration:none;display:inline-flex;flex-direction:column;align-items:center;gap:4px;min-height:44px}
+.down svg{width:18px;height:18px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){.down svg{animation:none}html{scroll-behavior:auto}}
+
+section{padding:56px 24px}
+.sec-t{margin:0 0 22px;text-align:center;font-family:'Noto Serif KR',serif;font-size:22px;font-weight:600;color:var(--sand)}
+.sec-t::after{content:"";display:block;width:36px;height:1px;background:var(--gold);margin:14px auto 0}
+.letter{text-align:center;font-size:16px;line-height:2;color:var(--sand2)}
+.letter p{margin:0 0 14px}
+.from{margin-top:22px;font-family:'Noto Serif KR',serif;font-size:17px;color:var(--sand)}
+
+.scenes{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.scenes li{display:grid;grid-template-columns:28px 64px 1fr;align-items:baseline;gap:10px;padding:14px 18px;background:var(--night2);border:1px solid var(--line);border-radius:12px}
+.scenes .n{color:var(--gold);font-size:13px}
+.scenes .k{font-family:'Noto Serif KR',serif;font-size:19px;font-weight:700}
+.scenes .s{color:var(--sand2);font-size:15px}
+.scenes li:last-child{border-color:var(--gold)}
+.note{margin:16px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+
+.times{display:grid;gap:12px}
+.time{display:grid;grid-template-columns:88px 1fr;gap:14px;padding:18px;background:var(--night2);border-radius:12px}
+.time .h{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:700;color:var(--gold);line-height:1.2;white-space:nowrap}
+.time .h small{display:block;white-space:normal;line-height:1.5;font-family:'Noto Sans KR',sans-serif;font-size:13px;font-weight:500;color:var(--muted);margin-top:4px}
+.time .b strong{display:block;font-size:17px}
+.time .b span{font-size:14px;color:var(--sand2)}
+
+.place{padding:22px 20px;background:var(--night2);border:1px solid var(--line);border-radius:14px}
+.place .nm{margin:0;font-family:'Noto Serif KR',serif;font-size:22px;font-weight:700}
+.place .ad{margin:4px 0 16px;color:var(--sand2);font-size:15px}
+.park{padding:14px 16px;border-radius:10px;background:rgba(217,178,106,.09);border:1px solid var(--line);margin-bottom:16px}
+.park .t{font-size:13px;font-weight:700;color:var(--gold);margin-bottom:6px}
+.park ul{margin:0;padding-left:18px;font-size:15px;color:var(--sand2)}
+.park li+li{margin-top:4px}
+.btns{display:flex;gap:10px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px;border-radius:10px;text-decoration:none;font-size:15px;font-weight:500;color:var(--night);background:var(--sand)}
+.btn.naver{background:#03c75a;color:#fff}
+.btn.kakao{background:#fee500;color:#191919}
+.btn:focus-visible,.rsvp:focus-visible,.call:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.rsvp{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:var(--gold);color:var(--night);text-decoration:none;font-size:17px;font-weight:700}
+.rsvp-n{margin:10px 0 0;text-align:center;font-size:14px;color:var(--muted)}
+.contacts{margin-top:28px;padding:20px;border-radius:14px;background:var(--night2)}
+.contacts .t{margin:0 0 12px;font-size:15px;color:var(--sand2);text-align:center}
+.call{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:10px;color:var(--sand);text-decoration:none;font-size:17px;font-variant-numeric:tabular-nums}
+.call+.call{margin-top:8px}
+.call span{font-size:13px;color:var(--gold)}
+
+footer{position:relative;padding:48px 24px 140px;text-align:center;overflow:hidden}
+footer svg{position:absolute;left:0;bottom:0;width:100%;height:120px}
+footer .motto{position:relative;margin:0;font-family:'Noto Serif KR',serif;font-size:15px;color:var(--sand2)}
+footer .org{position:relative;margin:10px 0 0;font-size:14px;color:var(--gold);letter-spacing:.12em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+<svg class="sky" viewBox="0 0 400 820" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<g fill="#f3ead8">
+<circle cx="40" cy="60" r="1.3" opacity=".7"/><circle cx="96" cy="120" r=".9" opacity=".5"/><circle cx="150" cy="40" r="1.1" opacity=".6"/>
+<circle cx="210" cy="96" r=".8" opacity=".5"/><circle cx="268" cy="52" r="1.4" opacity=".8"/><circle cx="352" cy="140" r="1" opacity=".5"/>
+<circle cx="24" cy="230" r="1" opacity=".4"/><circle cx="380" cy="260" r=".9" opacity=".4"/><circle cx="66" cy="380" r=".8" opacity=".3"/>
+<circle cx="340" cy="420" r="1" opacity=".35"/><circle cx="120" cy="300" r=".7" opacity=".35"/>
+</g>
+<circle cx="322" cy="88" r="20" fill="#d9b26a" opacity=".92"/><circle cx="330" cy="83" r="17.5" fill="#0f1a2e"/>
+<path d="M0 640 C 70 610, 140 620, 200 638 C 260 656, 330 624, 400 630 L400 820 L0 820Z" fill="#17243d"/>
+<path d="M0 700 C 90 676, 170 686, 240 704 C 300 718, 360 700, 400 694 L400 820 L0 820Z" fill="#1f2f4d"/>
+<path d="M0 760 C 100 744, 210 750, 280 764 C 330 772, 370 766, 400 760 L400 820 L0 820Z" fill="#283b5e"/>
+<g stroke="#d9b26a" stroke-width="2" stroke-linecap="round"><line x1="300" y1="590" x2="300" y2="640"/><line x1="289" y1="603" x2="311" y2="603"/></g>
+</svg>
+<div class="in">
+<p class="eyebrow">문학의밤 송년회</p>
+<p class="chapter">CBMC 광야지회</p>
+<p class="kind">2026 VIP 초청 송년의 밤</p>
+<h1>광야에서<br>부르는 노래</h1>
+<p class="sub">탄생에서 회복까지</p>
+<p class="when"><b>2026년 12월 22일 (화) 오후 5시</b><br>서부경향교회</p>
+<a class="down" href="#letter">초대의 글<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+</div>
+</header>
+
+<section id="letter">
+<h2 class="sec-t">초대의 글</h2>
+<div class="letter">
+<p>한 해 동안 곁에서 힘이 되어 주신<br>가족과 직장 동료, 소중한 이웃과 성도님들을<br>정중히 모십니다.</p>
+<p>따뜻한 식사와 함께<br>탄생에서 회복까지 이어지는 노래와 시,<br>그리고 삶의 이야기를 나누는 저녁을 준비하였습니다.</p>
+<p>바쁘신 연말이지만 귀한 걸음 해 주시면<br>큰 기쁨이 되겠습니다.</p>
+<p class="from">CBMC 광야지회 드림</p>
+</div>
+</section>
+
+<section>
+<h2 class="sec-t">노래와 시로 걷는 다섯 장면</h2>
+<ol class="scenes">
+<li><span class="n">1</span><span class="k">탄생</span><span class="s">위대한 시작</span></li>
+<li><span class="n">2</span><span class="k">동행</span><span class="s">함께 걷던 날들</span></li>
+<li><span class="n">3</span><span class="k">시련</span><span class="s">흔들리던 날들</span></li>
+<li><span class="n">4</span><span class="k">사랑</span><span class="s">가장 큰 선물</span></li>
+<li><span class="n">5</span><span class="k">회복</span><span class="s">다시, 새로운 아침</span></li>
+</ol>
+<p class="note">광야밴드의 연주와 함께하는 문학의밤입니다.</p>
+</section>
+
+<section>
+<h2 class="sec-t">일정</h2>
+<div class="times">
+<div class="time"><div class="h">1부<small>오후 5시부터</small></div><div class="b"><strong>자유 식사와 교제</strong><span>교회 카페에서 도착하시는 대로 편하게 드십시오.</span></div></div>
+<div class="time"><div class="h">2부<small>오후 6시 ~<br>7시 30분</small></div><div class="b"><strong>문학의밤 송년회</strong><span>본당에서 노래와 시, 토크쇼와 축복의 시간을 함께합니다.</span></div></div>
+</div>
+</section>
+
+<section>
+<h2 class="sec-t">오시는 길</h2>
+<div class="place">
+<p class="nm">서부경향교회</p>
+<p class="ad">인천 검단구 고산로 51</p>
+<div class="park">
+<div class="t">주차 안내</div>
+<ul><li>서부경향교회 뒷편 제2주차장</li><li>교회 앞 원당제일교회 주차장</li></ul>
+</div>
+<div class="btns">
+<a class="btn kakao" href="https://map.kakao.com/link/search/%EC%84%9C%EB%B6%80%EA%B2%BD%ED%96%A5%EA%B5%90%ED%9A%8C" target="_blank" rel="noopener">카카오맵</a>
+<a class="btn naver" href="https://map.naver.com/v5/search/%EC%84%9C%EB%B6%80%EA%B2%BD%ED%96%A5%EA%B5%90%ED%9A%8C" target="_blank" rel="noopener">네이버지도</a>
+</div>
+</div>
+</section>
+
+<section>
+<h2 class="sec-t">참석과 문의</h2>
+<a class="rsvp" href="sms:01053164424?body=%5B%EA%B4%91%EC%95%BC%EC%A7%80%ED%9A%8C%20%EC%86%A1%EB%85%84%EC%9D%98%20%EB%B0%A4%5D%20%EC%B0%B8%EC%84%9D%ED%95%A9%EB%8B%88%EB%8B%A4.%20%EC%84%B1%ED%95%A8%3A%20">문자로 참석 알리기</a>
+<p class="rsvp-n">버튼을 누르면 참석 문자가 바로 작성됩니다.</p>
+<div class="contacts">
+<p class="t">문의 : 광야지회 섬김이</p>
+<a class="call" href="tel:01091253210">010-9125-3210<span>전화하기</span></a>
+<a class="call" href="tel:01053164424">010-5316-4424<span>전화하기</span></a>
+</div>
+</section>
+
+<footer>
+<svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 60 C 80 40, 170 48, 240 64 C 310 80, 360 62, 400 58 L400 120 L0 120Z" fill="#17243d"/>
+<path d="M0 92 C 110 78, 220 84, 300 96 C 350 102, 380 98, 400 94 L400 120 L0 120Z" fill="#1f2f4d"/>
+</svg>
+<p class="motto">비즈니스 세계에 하나님 나라가 임하게 한다</p>
+<p class="org">CBMC 광야지회</p>
+</footer>
+
+</div>
+</body>
+</html>
